@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Мои заявки — RepairFind{% endblock %}
+{% block content %}
+<div class="account-page">
+    <div class="page-heading">
+        <div><span class="auth-kicker">Личный кабинет</span><h1>Мои заявки</h1></div>
+        <a href="/" class="btn btn-light">В каталог</a>
+    </div>
+    <div class="orders-list" id="orders-list">
+        <div class="loading-card">Загрузка заявок…</div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% block title %}Каталог услуг — RepairFind{% endblock %}
+{% set icons = {"santehnika":"🚰","elektrika":"💡","bytovaya-tehnika":"🧺","otdelka":"🎨"} %}
+
+{% block hero %}
+<section class="hero">
+    <div class="container">
+        <h1>Найдём <span>мастера</span> для любого ремонта</h1>
+        <p>Сравнивайте цены, рейтинг и опыт специалистов и оформляйте заявку за пару минут.</p>
+        <form method="get" action="/" class="search" id="main-search">
+            <div class="search-row">
+                <input type="text" name="search" placeholder="Какая услуга нужна? Например, розетка" value="{{ f.search }}">
+                <button type="submit" class="btn">Найти мастера</button>
+            </div>
+            <div class="search-extra">
+                <select name="category_id">
+                    <option value="">Все категории</option>
+                    {% for cat in categories %}
+                    <option value="{{ cat.id }}" {% if f.category_id == cat.id|string %}selected{% endif %}>{{ cat.name }}</option>
+                    {% endfor %}
+                </select>
+                <input type="number" name="min_price" placeholder="Цена от, ₸" min="0" value="{{ f.min_price }}">
+                <input type="number" name="max_price" placeholder="Цена до, ₸" min="0" value="{{ f.max_price }}">
+            </div>
+        </form>
+        <div class="hero-trust">
+            <span>Проверенные мастера</span>
+            <span>Прозрачные цены</span>
+            <span>Быстрое оформление</span>
+        </div>
+    </div>
+</section>
+<section class="stats-strip" aria-label="Преимущества платформы">
+    <div class="container stats-grid">
+        <div><strong>150+</strong><span>проверенных мастеров</span></div>
+        <div><strong>2 400+</strong><span>выполненных заказов</span></div>
+        <div><strong>4.8</strong><span>средняя оценка</span></div>
+        <div><strong>24/7</strong><span>приём заявок</span></div>
+    </div>
+</section>
+{% endblock %}
+
+{% block content %}
+<div class="section-head"><h2>Популярные категории</h2></div>
+<div class="cats">
+    {% for cat in categories %}
+    <a class="cat {% if f.category_id == cat.id|string %}active{% endif %}" href="/?category_id={{ cat.id }}">
+        <i>{{ icons.get(cat.slug, "🔧") }}</i><b>{{ cat.name }}</b><small>{{ cat.description }}</small>
+    </a>
+    {% endfor %}
+</div>
+
+<div class="section-head">
+    <h2>Мастера и услуги</h2>
+    <div class="catalog-tools">
+        <span id="catalog-count">Найдено: {{ services|length }}</span>
+        <label class="sort-control">
+            <span>Сортировка</span>
+            <select id="catalog-sort" aria-label="Сортировка услуг">
+                <option value="rating">По рейтингу</option>
+                <option value="price-asc">Сначала дешевые</option>
+                <option value="price-desc">Сначала дорогие</option>
+                <option value="name">По названию</option>
+            </select>
+        </label>
+    </div>
+</div>
+<div class="list" id="catalog-list">
+    {% for s in services %}
+    <div class="spec" data-name="{{ s.title|lower }}" data-price="{{ s.price }}" data-rating="{{ s.rating }}">
+        {% if s.specialist %}
+        <a href="/specialists/{{ s.specialist.id }}" aria-label="Профиль {{ s.specialist.full_name }}">
+            {% if s.specialist and s.specialist.avatar_url %}
+            <img class="avatar avatar-image" src="{{ s.specialist.avatar_url }}" alt="Фото {{ s.specialist.full_name }}">
+            {% else %}
+            <div class="avatar">{{ s.specialist_name[:1] }}</div>
+            {% endif %}
+        </a>
+        {% else %}
+        <div class="avatar">{{ s.specialist_name[:1] }}</div>
+        {% endif %}
+        <div>
+            <h3><a href="/service/{{ s.id }}">{{ s.title }}</a></h3>
+            <div class="meta">
+                {% if s.specialist %}
+                <a href="/specialists/{{ s.specialist.id }}">{{ s.specialist.full_name }}</a> · опыт {{ s.specialist.experience_years }} лет
+                {% else %}
+                {{ s.specialist_name }} · опыт {{ s.experience_years }} лет
+                {% endif %}
+            </div>
+            <div class="stars">★ {{ s.rating }}</div>
+            <div style="margin-top:6px">
+                <span class="badge">{{ cat_names.get(s.category_id, "Услуга") }}</span>
+                <span class="badge ok">✓ Проверен</span>
+            </div>
+            <p class="desc">{{ (s.description or "")[:110] }}</p>
+        </div>
+        <div class="buy">
+            <div class="price"><small>от</small> {{ "{:,.0f}".format(s.price).replace(",", " ") }} ₸</div>
+            <a href="/service/{{ s.id }}" class="btn">Подробнее</a>
+        </div>
+    </div>
+    {% else %}
+    <div class="empty"><p>По вашему запросу ничего не найдено.</p><p><a href="/" style="color:var(--blue)">Сбросить фильтры</a></p></div>
+    {% endfor %}
+</div>
+
+<section class="how-section" id="how">
+    <div class="section-head"><h2>Как оформить заявку</h2><span>За 3 простых шага</span></div>
+    <div class="steps">
+        <article><div class="step-number">1</div><h3>Выберите услугу</h3><p>Найдите нужную работу по категории, цене или названию.</p></article>
+        <article><div class="step-number">2</div><h3>Сравните мастеров</h3><p>Посмотрите опыт, рейтинг и стоимость для вашей задачи.</p></article>
+        <article><div class="step-number">3</div><h3>Оформите заявку</h3><p>Укажите адрес и удобное время — специалист свяжется с вами.</p></article>
+    </div>
+</section>
+
+<section class="reviews-section" id="reviews">
+    <div class="section-head"><h2>Отзывы клиентов</h2><span>Реальные впечатления</span></div>
+    <div class="reviews">
+        <article class="review"><div class="review-stars">★★★★★</div><p>«Мастер приехал вовремя, объяснил причину поломки и быстро всё починил. Цена совпала с заявленной.»</p><div><b>Айгерим К.</b><span>Ремонт стиральной машины</span></div></article>
+        <article class="review"><div class="review-stars">★★★★★</div><p>«Удобно сравнить специалистов и выбрать нужную услугу. Отличный сервис для срочных работ.»</p><div><b>Дмитрий С.</b><span>Замена розетки</span></div></article>
+        <article class="review"><div class="review-stars">★★★★★</div><p>«Заказ оформился за пару минут. Работа выполнена аккуратно и без скрытых доплат.»</p><div><b>Мадина А.</b><span>Укладка плитки</span></div></article>
+    </div>
+</section>
+
+<div class="cta">
+    <div><small>Нужна помощь с выбором?</small><h2>Найдём подходящего мастера</h2></div>
+    <a href="/#main-search" class="btn">Подобрать услугу</a>
+</div>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Вход — RepairFind{% endblock %}
+{% block content %}
+<section class="auth-layout">
+    <div class="auth-info">
+        <span class="auth-kicker">Личный кабинет</span>
+        <h1>Добро пожаловать</h1>
+        <p>Войдите, чтобы управлять заявками, корзиной и вашими заказами.</p>
+        <ul>
+            <li>История всех заявок</li>
+            <li>Удобная корзина услуг</li>
+            <li>Быстрое оформление заказа</li>
+        </ul>
+    </div>
+    <form class="auth-card" id="login-form">
+        <h2>Вход в аккаунт</h2>
+        {% if request.app.state.demo_accounts %}
+        <div class="demo-box">
+            <p class="demo-hint">Выберите роль для быстрого входа в демоверсию. При перезапуске сервера изменения сбросятся.</p>
+            <div class="demo-logins">
+                {% for account in request.app.state.demo_accounts %}
+                <button
+                    type="button"
+                    class="btn btn-light demo-login-btn"
+                    data-email="{{ account.email }}"
+                    data-password="{{ account.password }}"
+                    data-redirect="{{ account.redirect }}"
+                >{{ account.display_name }}</button>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+        <label>Электронная почта<input type="email" name="username" placeholder="name@example.com" required autocomplete="email"></label>
+        <label>Пароль<input type="password" name="password" placeholder="Введите пароль" required autocomplete="current-password"></label>
+        <p class="form-message" id="login-message"></p>
+        <button type="submit" class="btn auth-submit">Войти</button>
+        <p class="auth-switch">Нет аккаунта? <a href="/register">Создать аккаунт</a></p>
+    </form>
+</section>
+{% endblock %}

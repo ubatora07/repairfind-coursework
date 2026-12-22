@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Регистрация — RepairFind{% endblock %}
+{% block content %}
+<section class="auth-layout">
+    <div class="auth-info">
+        <span class="auth-kicker">Новый аккаунт</span>
+        <h1>Заказывайте ремонт проще</h1>
+        <p>Создайте профиль и оформляйте заявки у проверенных специалистов.</p>
+        <ul>
+            <li>Регистрация за минуту</li>
+            <li>Сохранение корзины</li>
+            <li>Контроль статуса заявки</li>
+        </ul>
+    </div>
+    <form class="auth-card" id="register-form">
+        <h2>Создание аккаунта</h2>
+        <label>ФИО<input type="text" name="full_name" placeholder="Иван Иванов" required minlength="2"></label>
+        <label>Электронная почта<input type="email" name="email" placeholder="name@example.com" required></label>
+        <label>Телефон<input type="tel" name="phone" placeholder="+7 700 000 0000"></label>
+        <label>Тип аккаунта
+            <select name="role" id="register-role">
+                <option value="client">Я клиент</option>
+                <option value="specialist">Я специалист</option>
+            </select>
+        </label>
+        <div class="specialist-register-fields" hidden>
+            <label>Город<input type="text" name="city" placeholder="Алматы" maxlength="100"></label>
+            <label>Специализации<input type="text" name="specialties" placeholder="Сантехника, электрика" maxlength="500"></label>
+            <label>Опыт работы, лет<input type="number" name="experience_years" value="0" min="0" max="70"></label>
+            <label>Коротко о себе<textarea name="bio" rows="3" maxlength="2000" placeholder="Расскажите о своем опыте и подходе к работе"></textarea></label>
+            <label class="checkbox-label"><input type="checkbox" name="public_phone" value="true"> Показывать мой телефон в публичном профиле</label>
+        </div>
+        <label>Пароль<input type="password" name="password" placeholder="Не менее 6 символов" required minlength="6"></label>
+        <p class="form-message" id="register-message"></p>
+        <button type="submit" class="btn auth-submit">Создать аккаунт</button>
+        <p class="auth-switch">Уже есть аккаунт? <a href="/login">Войти</a></p>
+    </form>
+</section>
+{% endblock %}

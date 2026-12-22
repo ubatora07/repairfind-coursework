@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Корзина — RepairFind{% endblock %}
+{% block content %}
+<div class="account-page">
+    <div class="page-heading">
+        <div><span class="auth-kicker">Мои услуги</span><h1>Корзина</h1></div>
+        <a href="/" class="btn btn-light">← В каталог</a>
+    </div>
+    <div class="cart-layout">
+        <div class="cart-items" id="cart-items">
+            <div class="loading-card">Загрузка корзины…</div>
+        </div>
+        <aside class="order-summary" id="order-summary">
+            <small>Итого</small>
+            <div class="summary-price" id="cart-total">0 ₸</div>
+            <button type="button" class="btn" id="checkout-button">Оформить заявку</button>
+        </aside>
+    </div>
+</div>
+<dialog class="checkout-modal" id="checkout-modal">
+    <form id="checkout-form">
+        <div class="modal-head">
+            <div><span class="auth-kicker">Оформление</span><h2>Детали заявки</h2></div>
+            <button type="button" class="modal-close" aria-label="Закрыть">×</button>
+        </div>
+        <label>Адрес выполнения работ
+            <input type="text" name="address" placeholder="Укажите улицу, дом и квартиру" required minlength="5">
+        </label>
+        <label>Комментарий
+            <textarea name="comment" rows="4" placeholder="Опишите задачу или удобное время"></textarea>
+        </label>
+        <p class="form-message" id="checkout-message"></p>
+        <button type="submit" class="btn" id="checkout-submit">Подтвердить заявку</button>
+    </form>
+</dialog>
+{% endblock %}

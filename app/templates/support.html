@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Поддержка — RepairFind{% endblock %}
+{% block content %}
+<section class="account-page support-page" id="support-page">
+    <div class="page-heading">
+        <div><span class="auth-kicker">Мы поможем</span><h1>Поддержка</h1><p>Создайте обращение и продолжайте переписку в личном кабинете.</p></div>
+        <a class="btn btn-light" href="/orders">Мои заявки</a>
+    </div>
+    <div class="support-layout">
+        <aside class="support-sidebar">
+            <form class="panel support-create-form" id="support-create-form">
+                <h2>Новое обращение</h2>
+                <label>Тема<input type="text" name="subject" required minlength="4" maxlength="200" placeholder="Например, вопрос по заказу"></label>
+                <label>Сообщение<textarea name="message" rows="4" required minlength="2" maxlength="4000" placeholder="Опишите ваш вопрос"></textarea></label>
+                <p class="form-message" id="support-create-message" aria-live="polite"></p>
+                <button class="btn" type="submit">Отправить обращение</button>
+            </form>
+            <section class="panel support-ticket-panel">
+                <h2>Мои обращения</h2>
+                <div id="support-ticket-list"><div class="loading-card">Загрузка обращений…</div></div>
+            </section>
+        </aside>
+        <section class="panel support-conversation" id="support-conversation">
+            <div class="empty"><p>Выберите обращение, чтобы посмотреть переписку.</p></div>
+        </section>
+    </div>
+</section>
+{% endblock %}

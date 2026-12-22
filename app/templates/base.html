@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#3d63dd">
+    <meta name="description" content="RepairFind — быстрый поиск проверенных мастеров по ремонту">
+    <title>{% block title %}RepairFind — мастера по ремонту{% endblock %}</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Перейти к содержимому</a>
+    <div class="topline">
+        <div class="container topline-inner">
+            <span>Услуги мастеров в вашем городе</span>
+            <a href="/support">Помощь и поддержка</a>
+        </div>
+    </div>
+    <header class="header">
+        <div class="container header-inner">
+            <a href="/" class="logo" aria-label="RepairFind — на главную"><span class="logo-mark">R</span><span>Repair<b>Find</b></span></a>
+            <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span><span></span></button>
+            <nav class="nav" id="main-nav">
+                <a href="/">Каталог</a>
+                <a href="/#how">Как это работает</a>
+                <a href="/#reviews">Отзывы</a>
+                <a href="/support">Поддержка</a>
+                <a href="/cart" class="cart-link" aria-label="Корзина">Корзина <span id="cart-count">0</span></a>
+                <a href="/login" class="login">Войти</a>
+                <a href="/admin" id="admin-nav-link" hidden>Администрирование</a>
+            </nav>
+        </div>
+    </header>
+    {% block hero %}{% endblock %}
+    <main class="container" id="main-content">{% block content %}{% endblock %}</main>
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a href="/" class="footer-logo">Repair<b>Find</b></a>
+                    <p>Надёжный сервис поиска специалистов по ремонту. Выберите услугу, сравните мастеров и оформите заявку онлайн.</p>
+                </div>
+                <div>
+                    <h3>Компания</h3>
+                    <a href="/">Главная</a>
+                    <a href="/#how">Как это работает</a>
+                    <a href="/#reviews">Отзывы</a>
+                    <a href="/support">Поддержка</a>
+                </div>
+                <div>
+                    <h3>Для клиентов</h3>
+                    <a href="/login">Вход и регистрация</a>
+                    <a href="/cart">Корзина</a>
+                    <a href="/orders">Мои заявки</a>
+                    <a href="/profile">Профиль</a>
+                </div>
+                <div>
+                    <h3>Контакты</h3>
+                    <span>support@repairfind.kz</span>
+                    <span>Пн–Сб, 09:00–21:00</span>
+                    <span>г. Алматы</span>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2026 RepairFind. Все права защищены.</span>
+                <span>Курсовая работа · Веб-программирование</span>
+            </div>
+        </div>
+    </footer>
+    <button class="back-to-top" type="button" aria-label="Наверх" title="Наверх">↑</button>
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+    <script src="/static/site.js"></script>
+</body>
+</html>

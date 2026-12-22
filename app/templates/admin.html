@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Панель администратора — RepairFind{% endblock %}
+{% block content %}
+<section class="account-page admin-page" id="admin-page">
+    <div class="page-heading">
+        <div><span class="auth-kicker">Управление платформой</span><h1>Панель администратора</h1></div>
+        <a href="/profile" class="btn btn-light">Мой профиль</a>
+    </div>
+    <p class="form-message" id="admin-access-message" aria-live="polite">Проверяем права доступа…</p>
+    <div class="admin-dashboard" id="admin-dashboard" hidden>
+        <section class="panel admin-section">
+            <div class="section-head"><div><h2>Проверка специалистов</h2><p>Проверяйте документы и подтверждайте профиль по одобренному сертификату.</p></div></div>
+            <div id="admin-certificates"><div class="loading-card">Загрузка документов…</div></div>
+        </section>
+        <section class="panel admin-section">
+            <div class="section-head"><div><h2>Обращения поддержки</h2><p>Ответьте клиенту или измените состояние обращения.</p></div></div>
+            <div id="admin-tickets"><div class="loading-card">Загрузка обращений…</div></div>
+        </section>
+        <section class="panel admin-section">
+            <div class="section-head"><div><h2>Статусы заявок</h2><p>Отметьте заявку выполненной, чтобы клиент мог оставить отзыв.</p></div></div>
+            <div id="admin-orders"><div class="loading-card">Загрузка заявок…</div></div>
+        </section>
+    </div>
+</section>
+{% endblock %}

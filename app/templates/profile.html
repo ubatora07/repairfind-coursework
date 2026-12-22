@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Мой профиль — RepairFind{% endblock %}
+{% block content %}
+<section class="account-page profile-page">
+    <div class="page-heading">
+        <div><span class="auth-kicker">Личный кабинет</span><h1>Мой профиль</h1></div>
+        <button type="button" class="btn btn-light" id="logout-button">Выйти</button>
+    </div>
+    <div class="profile-layout">
+        <aside class="panel profile-photo-panel">
+            <div class="profile-avatar-wrap">
+                <img id="profile-avatar" class="profile-avatar" alt="Фото профиля" hidden>
+                <div id="profile-avatar-placeholder" class="profile-avatar-placeholder">RF</div>
+            </div>
+            <h2 id="profile-name">Загрузка профиля…</h2>
+            <p id="profile-role" class="meta"></p>
+            <form id="avatar-form" class="avatar-form">
+                <label class="btn btn-light" for="avatar-file">Выбрать фото</label>
+                <input id="avatar-file" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+                <button class="btn" type="submit">Загрузить фото</button>
+                <small>JPEG, PNG или WebP, до 5 МБ</small>
+            </form>
+            <p class="form-message" id="avatar-message" aria-live="polite"></p>
+            <a id="public-profile-link" class="profile-link" href="#" hidden>Открыть публичный профиль →</a>
+        </aside>
+        <form class="auth-card profile-form" id="profile-form">
+            <h2>Личные данные</h2>
+            <label>ФИО<input type="text" name="full_name" required minlength="2" maxlength="150"></label>
+            <label>Email<input type="email" id="profile-email" readonly></label>
+            <label>Телефон<input type="tel" name="phone" maxlength="30"></label>
+            <div class="specialist-profile-fields" hidden>
+                <h3>Профессиональный профиль</h3>
+                <label>Город<input type="text" name="city" maxlength="100" placeholder="Например, Алматы"></label>
+                <label>Специализации<input type="text" name="specialties" maxlength="500" placeholder="Сантехника, электрика"></label>
+                <label>Опыт работы, лет<input type="number" name="experience_years" min="0" max="70"></label>
+                <label>Образование<input type="text" name="education" maxlength="500"></label>
+                <label>График работы<input type="text" name="work_schedule" maxlength="200" placeholder="Пн–Сб, 09:00–18:00"></label>
+                <label>О себе<textarea name="bio" rows="5" maxlength="2000" placeholder="Опишите опыт, подход к работе и гарантии"></textarea></label>
+                <label class="checkbox-label"><input type="checkbox" name="public_phone"> Показывать телефон в публичном профиле</label>
+            </div>
+            <p class="form-message" id="profile-message" aria-live="polite"></p>
+            <button type="submit" class="btn auth-submit">Сохранить изменения</button>
+        </form>
+        <section class="panel certificate-manager" id="certificate-manager" hidden>
+            <div class="section-head">
+                <div><h2>Сертификаты и документы</h2><p>Документы видны только вам и администратору до проверки.</p></div>
+            </div>
+            <form id="certificate-form" class="certificate-form">
+                <label>Название документа<input name="title" type="text" required minlength="2" maxlength="200" placeholder="Например, сертификат электрика"></label>
+                <label>Кем выдан<input name="issuer" type="text" maxlength="200" placeholder="Учебный центр или организация"></label>
+                <label>Файл сертификата<input name="document" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp" required></label>
+                <small>PDF, JPEG, PNG или WebP; до 10 МБ. Каждый документ проверяется администратором.</small>
+                <p class="form-message" id="certificate-message" aria-live="polite"></p>
+                <button type="submit" class="btn">Отправить на проверку</button>
+            </form>
+            <div class="certificate-list" id="certificate-list"><div class="loading-card">Загрузка сертификатов…</div></div>
+        </section>
+    </div>
+</section>
+{% endblock %}

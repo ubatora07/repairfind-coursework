@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}{{ service.title }} — RepairFind{% endblock %}
+{% block content %}
+<div class="crumbs"><a href="/">Каталог</a> › {{ category.name if category else "Услуга" }} › {{ service.title }}</div>
+<div class="detail">
+    <article class="panel">
+        <span class="badge">{{ category.name if category else "Услуга" }}</span><span class="badge ok">✓ Проверен</span>
+        <h1>{{ service.title }}</h1>
+        <div class="who">
+            {% if service.specialist and service.specialist.avatar_url %}
+            <img class="avatar avatar-image" src="{{ service.specialist.avatar_url }}" alt="Фото {{ service.specialist.full_name }}">
+            {% else %}
+            <div class="avatar">{{ service.specialist_name[:1] }}</div>
+            {% endif %}
+            <div>
+                <b>{{ service.specialist.full_name if service.specialist else service.specialist_name }}</b>
+                <div class="meta">Специалист{% if service.specialist and service.specialist.city %} · {{ service.specialist.city }}{% endif %}</div>
+                {% if service.specialist %}<a class="profile-link" href="/specialists/{{ service.specialist.id }}">Посмотреть профиль мастера →</a>{% endif %}
+            </div>
+        </div>
+        <div class="facts">
+            <div class="fact"><small>Рейтинг</small><b>★ {{ service.rating }}</b></div>
+            <div class="fact"><small>Опыт</small><b>{{ service.specialist.experience_years if service.specialist else service.experience_years }} лет</b></div>
+            <div class="fact"><small>Категория</small><b>{{ category.name if category else "—" }}</b></div>
+        </div>
+        <h3>Описание услуги</h3>
+        <p>{{ service.description or "Описание отсутствует." }}</p>
+        <div class="guarantees">
+            <div><b>Гарантия качества</b><span>Проверенный специалист</span></div>
+            <div><b>Фиксированная цена</b><span>Без скрытых доплат</span></div>
+            <div><b>Обратная связь</b><span>Поддержка при заказе</span></div>
+        </div>
+    </article>
+    <aside class="panel order">
+        <small class="meta">Стоимость</small>
+        <div class="price">{{ "{:,.0f}".format(service.price).replace(",", " ") }} ₸</div>
+        <button type="button" class="btn add-to-cart" data-service-id="{{ service.id }}">Добавить в корзину</button>
+        <p class="note">После входа услугу можно оплатить и оформить заявку в корзине.</p>
+        <p style="margin-top:14px"><a href="/" class="btn btn-light">← В каталог</a></p>
+    </aside>
+</div>
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}{{ specialist.full_name }} — профиль мастера | RepairFind{% endblock %}
+{% block content %}
+<div class="crumbs"><a href="/">Каталог</a> › Профиль специалиста</div>
+<section class="specialist-profile">
+    <article class="panel specialist-profile-card">
+        {% if specialist.avatar_url %}
+        <img class="specialist-large-avatar" src="{{ specialist.avatar_url }}" alt="Фото {{ specialist.full_name }}">
+        {% else %}
+        <div class="specialist-large-avatar specialist-avatar-placeholder">{{ specialist.full_name[:1] }}</div>
+        {% endif %}
+        <div class="specialist-profile-info">
+            <div>
+                {% if specialist.is_verified %}<span class="badge ok">✓ Профиль проверен</span>{% endif %}
+                <h1>{{ specialist.full_name }}</h1>
+                <p class="meta">{{ specialist.city or "Город не указан" }} · Опыт {{ specialist.experience_years }} лет</p>
+            </div>
+            <div class="specialist-rating"><strong>★ {{ "%.1f"|format(average_rating) }}</strong><span>{{ reviews|length }} отзывов</span></div>
+        </div>
+        {% if specialist.specialties %}
+        <div class="specialist-section"><h2>Специализации</h2><p>{{ specialist.specialties }}</p></div>
+        {% endif %}
+        {% if specialist.bio %}
+        <div class="specialist-section"><h2>О специалисте</h2><p>{{ specialist.bio }}</p></div>
+        {% endif %}
+        <div class="profile-facts">
+            {% if specialist.education %}<div><small>Образование</small><b>{{ specialist.education }}</b></div>{% endif %}
+            {% if specialist.work_schedule %}<div><small>График работы</small><b>{{ specialist.work_schedule }}</b></div>{% endif %}
+            {% if specialist.public_phone and specialist.phone %}<div><small>Телефон</small><b><a href="tel:{{ specialist.phone }}">{{ specialist.phone }}</a></b></div>{% endif %}
+        </div>
+        {% if certificates %}
+        <div class="specialist-section">
+            <h2>Подтверждённые сертификаты</h2>
+            <ul class="public-certificates">
+                {% for certificate in certificates %}
+                <li><span class="badge ok">✓ Проверен</span><strong>{{ certificate.title }}</strong>{% if certificate.issuer %}<span>{{ certificate.issuer }}</span>{% endif %}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+    </article>
+    <div class="section-head review-section-head"><h2>Отзывы клиентов</h2><span>{{ reviews|length }} отзывов</span></div>
+    <div class="review-list">
+        {% for review in reviews %}
+        <article class="panel review-card">
+            <div class="review-card-head"><strong>{{ review.author.full_name }}</strong><span class="review-stars" aria-label="Оценка {{ review.rating }} из 5">{{ "★" * review.rating }}{{ "☆" * (5 - review.rating) }}</span></div>
+            <p>{{ review.comment or "Клиент оставил оценку без комментария." }}</p>
+            <small>{{ review.created_at.strftime("%d.%m.%Y") }}</small>
+        </article>
+        {% else %}
+        <div class="empty"><p>Отзывов пока нет. Клиенты смогут оставить отзыв после выполнения заявки.</p></div>
+        {% endfor %}
+    </div>
+    <div class="section-head"><h2>Услуги специалиста</h2><span>{{ services|length }} предложений</span></div>
+    <div class="list">
+        {% for service in services %}
+        <article class="spec specialist-service">
+            <div class="avatar">{{ specialist.full_name[:1] }}</div>
+            <div>
+                <h3><a href="/service/{{ service.id }}">{{ service.title }}</a></h3>
+                <div class="meta">★ {{ service.rating }} · опыт {{ service.experience_years }} лет</div>
+                <p class="desc">{{ service.description or "" }}</p>
+            </div>
+            <div class="buy"><div class="price"><small>от</small> {{ "{:,.0f}".format(service.price).replace(",", " ") }} ₸</div><a href="/service/{{ service.id }}" class="btn">Подробнее</a></div>
+        </article>
+        {% else %}
+        <div class="empty"><p>У специалиста пока нет опубликованных услуг.</p></div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
